@@ -45,7 +45,7 @@ snapshots/             screenshots (kept out of knowit-suite/)
 In the project's test folder (needs `"type": "module"` in `package.json`):
 
 ```bash
-npm i -D github:knowit-experience-finland/knowit-suite#v2.0.0
+npm i -D github:knowit-experience-finland/knowit-suite#v2.2.0
 ```
 
 ```json
@@ -312,15 +312,17 @@ See [Playwright's documentation](https://playwright.dev/docs/writing-tests) for 
 
 ## Changelog
 
-### Unreleased
+### 2.2.0 – 2026-12-10
 
 - New: `TEST_URL` runs the shared tests on the given pages instead of the configured URL lists, e.g. `TEST_URL="https://example.com/some-page/" npx playwright test`. Works without `BASE_URL`.
 - New: `URL_CATEGORY=sitemap` adds a varied sample of the sitemap's pages (`SITEMAP_LIMIT`, default 50) to the accessibility and console error tests; `sitemap()` puts one in any URL list, `sitemapRegression: true` in the screenshots too. Based on Ville Huumo's sitemap scan.
 - New: `urlCategory` and `sitemapLimit` settings for a project's default URL category and sitemap sample size; `URL_CATEGORY` and `SITEMAP_LIMIT` override them.
-- New: `playwright-report/summary.txt`, the summary as plain text. `REPORT_URL` adds a link to the full report.
 - New: `playwright-report/summary.html`, a one-page overview of each run.
+- New: `playwright-report/summary.txt`, the summary as plain text. `REPORT_URL` adds a link to the full report.
 - New: `lighthouseSkipAudits` leaves Lighthouse audits out of the scores. When `URL_CATEGORY` is set to `test` or `staging` it skips `is-crawlable` by default, so `noindex` on test sites no longer lowers the SEO score.
 - New: the errors test fails on broken images, also lazy-loaded ones and every `srcset` size. Each image URL is checked with a HEAD request, so nothing is downloaded; usually under a second per page, slower with image CDNs that resize on the fly.
+- Seravo's notice on shadow (staging) environments is left out of every accessibility scan, as the hosting adds it, not the site.
+- Projects that set their own `reporter` in `playwright` don't get the summary until they add `['./knowit-suite/reporters/summary.js']` after the HTML reporter.
 
 ### 2.1.0 – 2026-10-27
 
