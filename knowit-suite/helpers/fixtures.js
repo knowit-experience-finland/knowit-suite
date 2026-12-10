@@ -6,6 +6,10 @@ import { blockImages } from './blockImages.js';
 import { blockAnalytics } from './blockAnalytics.js';
 import { blockEmbeds } from './blockEmbeds.js';
 
+// Added by the hosting, not the site, so left out of every accessibility scan:
+// Seravo's notice on shadow (staging) environments.
+const HOST_AXE_EXCLUDE = ['#shadow-indicator'];
+
 // Extend base test so every test gets Cookiebot stubbed (consent denied by
 // default, which also blocks third-party embeds) and images and analytics
 // blocked, plus a consistently configured AxeBuilder instance as
@@ -31,7 +35,9 @@ export const test = baseTest
     makeAxeBuilder: async ({ page }, use) => {
       const makeAxeBuilder = () => {
         const builder = new AxeBuilder({ page }).withTags(config.axeTags);
-        config.axeExclude.forEach((selector) => builder.exclude(selector));
+        [...HOST_AXE_EXCLUDE, ...config.axeExclude].forEach((selector) =>
+          builder.exclude(selector)
+        );
         return builder;
       };
       await use(makeAxeBuilder);
