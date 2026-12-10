@@ -89,6 +89,8 @@ export default {
 };
 ```
 
+`axeExclude` adds to the elements the hosting injects, which are always left out of the scan: Seravo's shadow notice (`#shadow-indicator`).
+
 Tests don't count as visitors in analytics by default:
 
 - `consent`: the Cookiebot stub denies consent (`'deny'`, default) or gives it (`'grant'`), e.g. for testing tracking scripts. With consent denied, third-party iframes (YouTube, maps, social media) get an empty page, as Cookiebot holds them back from real visitors without consent.
